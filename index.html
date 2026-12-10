@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calcy | Расходы за месяц</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="main.js"></script>
+</head>
+<body>
+    <header>
+        <div class="wrap top">
+            <span class="logo">Calcy</span>
+        </div>
+    </header>п
+    <main class="wrap">
+        <div class="heading">
+            <h1>Расходы за месяц</h1>
+            <input id="month" type="month" required aria-label="Месяц отчёта">
+        </div>
+        <p id="hint">Покупки сохраняются в этом браузере.</p>
+        <p id="error" role="alert"></p>
+
+        <!-- из этих полей берём название покупки, категорию, сумму и дату -->
+        <form id="expense-form">
+            <label>На что потратил
+                <input id="title" required maxlength="60" placeholder="Например, кофе">
+            </label>
+            <label>Категория<select id="category"></select></label>
+            <label>Сумма, ₽
+                <input id="amount" inputmode="decimal" required placeholder="150,50"
+                       pattern="[0-9]{1,9}([.,][0-9]{1,2})?" title="Сумма в рублях, до двух знаков после запятой">
+            </label>
+            <label>Дата<input id="date" type="date" required></label>
+            <button class="primary">Добавить</button>
+        </form>
+
+        <div class="report">
+            <section aria-labelledby="summary">
+                <h2 id="summary">Всего потрачено</h2>
+                <output id="total"></output>
+                <!-- сюда добавляем кнопки категорий с суммами и процентами -->
+                <div id="breakdown" aria-label="Расходы по категориям"></div>
+            </section>
+            <section aria-labelledby="list-title">
+                <div class="heading">
+                    <h2 id="list-title">Все покупки</h2>
+                    <button id="reset" hidden>Все категории</button>
+                </div>
+                <p id="subtotal" aria-live="polite"></p>
+                <p id="empty" hidden>За этот месяц пока нет расходов.</p>
+                <table aria-label="Список покупок">
+                    <!-- строки с покупками создаём в ui.js -->
+                    <tbody id="expenses"></tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
