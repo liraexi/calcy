@@ -1,0 +1,101 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font: 16px/1.45 Arial, sans-serif;
+    color: #17252A;
+}
+.wrap { width: min(1050px, 92%); margin: auto; }
+header { background-color: #3AAFA9; }
+.heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.top { padding: 12px 0; }
+.logo { color: #FEFFFF; font: 700 44px/1.2 "Syne", sans-serif; }
+main { padding: 32px 0; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.035em; }
+h2 { font-size: 20px; }
+input, select, button {
+    font: inherit;
+    color: inherit;
+    border-radius: 5px;
+    background: white;
+    padding: 9px 12px;
+    border: 1px solid #96aaa9;
+    min-width: 0;
+}
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid #23529d;
+    outline-offset: 2px;
+}
+#hint, #empty, small, td:first-child { color: #4b6266; }
+#error { color: #9d2929; }
+#hint, #error:not(:empty), #subtotal:not(:empty) { margin-top: 8px; }
+
+/* если места мало, переносим поля формы на следующую строку */
+form:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 18px;
+    background: #edf7f6;
+}
+label { flex: 1 1 145px; font-size: 15px; min-width: 0; }
+label:first-child { flex-grow: 2; }
+label input, select { display: block; width: 100%; margin-top: 4px; font-size: 16px; }
+.primary { background: #14605b; color: white; border-color: #14605b; }
+
+/* слева показываем траты по категориям, справа список покупок */
+.report {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 6%;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #cadbd9;
+}
+#total { font-size: 36px; font-weight: bold; }
+#breakdown { margin-top: 10px; }
+#breakdown button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    text-align: left;
+    align-items: center;
+    width: 100%;
+    border: 0;
+    gap: 4px 12px;
+    padding: 10px;
+}
+#breakdown button:hover { background: #f0f7f6; }
+#breakdown button[aria-pressed="true"] { background: #d9f1ef; }
+progress { width: 100%; min-width: 0; height: 10px; accent-color: #167c76; }
+#breakdown strong, #breakdown small { text-align: right; }
+small, #reset, td button { font-size: 14px; }
+#reset, td button { border: none; padding: 6px 0; text-decoration: underline; color: #14605b; }
+td button { color: #943928; }
+table { border-collapse: collapse; width: 100%; }
+table, #empty { margin-top: 12px; }
+td { padding: 9px 4px; border-bottom: 1px solid #dae4e3; }
+td:first-child { width: 65px; font-size: 14px; }
+td:nth-child(2) { overflow-wrap: anywhere; }
+td small { display: block; }
+/* выравниваем суммы по правому краю, чтобы их было проще сравнивать */
+td:nth-child(3) { text-align: right; font-weight: bold; white-space: nowrap; }
+td:nth-child(4) { text-align: right; width: 76px; }
+
+/* на телефоне ставим список покупок под диаграммой */
+@media (max-width: 760px) {
+    .report { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .logo { font-size: 32px; }
+    main { padding: 22px 0; }
+    td:first-child { width: 48px; }
+    td:nth-child(4) { width: 62px; }
+    td:nth-child(3) { white-space: normal; overflow-wrap: anywhere; }
+}
